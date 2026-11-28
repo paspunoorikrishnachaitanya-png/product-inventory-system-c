@@ -1,0 +1,122 @@
+#include <stdio.h>
+#define MAX 5
+
+int main() {
+    int ids[MAX];
+    char names[MAX][20];
+    float prices[MAX];
+    int quantities[MAX];
+
+    int count = 0;
+    int choice;
+    int i;
+    int id;
+    int pos;
+    int newQty;
+
+    do {
+        printf("\n============================\n");
+        printf("PRODUCT INVENTORY SYSTEM\n");
+        printf("\n============================\n");
+        printf("1. Add Product\n");
+        printf("2. Search Product\n");
+        printf("3. Display All Products\n");
+        printf("4. Update Quantity\n");
+        printf("5. Exit\n");
+        printf("\n----------------------------\n");
+        printf("Enter your choice(1-5): ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                if (count == MAX) {
+                    printf("Inventory is full.\n");
+                } else {
+                    printf("Enter Product ID: ");
+                    scanf("%d", &ids[count]);
+                    printf("\nEnter Product Name: ");
+                    scanf(" %19[^\n]", names[count]);
+                    printf("Enter Product Price: ");
+                    scanf("%f", &prices[count]);
+                    printf("\nEnter Product Quantity: ");
+                    scanf("%d", &quantities[count]);
+                    count++;
+                    printf("\nProduct added successfully.\n");
+                }
+                break;
+
+            case 2:
+                if (count == 0) {
+                    printf("\nInventory is empty.\n");
+                } else {
+                    printf("\nEnter Product ID to search: ");
+                    scanf("%d", &id);
+                    pos = -1;
+                    for (i = 0; i < count; i++) {
+                        if (ids[i] == id) {
+                            pos = i;
+                            break;
+                        }
+                    }
+                    if (pos == -1) {
+                        printf("Product not found.\n");
+                    } else {
+                        printf("\nProduct Found:\n");
+                        printf("\n----------------------------\n");
+                        printf("ID: %d\n", ids[pos]);
+                        printf("Name: %s\n", names[pos]);
+                        printf("Price: %.2f\n", prices[pos]);
+                        printf("Quantity: %d\n", quantities[pos]);
+                        printf("\n----------------------------\n");
+                    }
+                }
+                break;
+
+            case 3:
+                if (count == 0) {
+                    printf("\nInventory is empty.\n");
+                } else {
+                    printf("\n%-8s%-25s%-12s%s\n", "ID", "Name", "Price", "Quantity");
+                    printf("\n---------------------------------------------------------\n");
+                    for (i = 0; i < count; i++) {
+                        printf("%-8d%-25s%-12.2f%d\n", ids[i], names[i], prices[i], quantities[i]);
+                    }
+                }
+                break;
+
+            case 4:
+                if (count == 0) {
+                    printf("\nInventory is empty.\n");
+                } else {
+                    printf("Enter Product ID to update quantity: ");
+                    scanf("%d", &id);
+                    pos = -1;
+                    for (i = 0; i < count; i++) {
+                        if (ids[i] == id) {
+                            pos = i;
+                            break;
+                        }
+                    }
+                    if (pos == -1) {
+                        printf("Product not found.\n");
+                    } else {
+                        printf("\nCurrent Quantity: %d\n", quantities[pos]);
+                        printf("Enter new quantity: ");
+                        scanf("%d", &newQty);
+                        quantities[pos] = newQty;
+                        printf("\nQuantity updated successfully.\n");
+                    }
+                }
+                break;
+
+            case 5:
+                printf("Exiting the program.\n");
+                break;
+
+            default:
+                printf("Invalid choice. Enter 1 to 5.\n");
+        }
+    } while (choice != 5);
+
+    return 0;
+}
